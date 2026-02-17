@@ -1,0 +1,610 @@
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f4f9;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #007bff;
+    /* Primary blue box */
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    text-align: center;
+    margin-bottom: 2rem;
+    border-radius: 0 0 12px 12px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: white;
+    /* White text */
+    font-weight: 800;
+    /* Bold text */
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 0 20px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Tabs for Right Sidebar */
+.right-tabs-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.right-tab-btn {
+    padding: 10px 20px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.right-tab-btn.active {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.right-tab-pane {
+    display: none;
+}
+
+.right-tab-pane.active {
+    display: block;
+}
+
+/* Control Panel (Form) */
+.control-panel {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    /* Slightly narrower to fit better */
+    margin-bottom: 0;
+    /* Remove bottom margin in row layout */
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+/* Responsive: Stack vertically on smaller screens */
+@media (max-width: 1100px) {
+    body {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .control-panel {
+        max-width: 500px;
+        margin-bottom: 2rem;
+    }
+
+    .main-right {
+        width: 100%;
+    }
+}
+
+.main-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex-grow: 1;
+}
+
+.control-panel h1 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background-color: white;
+    /* Ensure white background for select */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.input-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.input-with-icon input[type="text"] {
+    flex-grow: 1;
+}
+
+#calendarBtn {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    transition: background 0.2s;
+}
+
+#calendarBtn:hover {
+    background: #f0f0f0;
+}
+
+#hiddenDatePicker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.readonly-field {
+    background: #f9f9f9;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    color: #666;
+    font-style: italic;
+    min-height: 42px;
+    /* Match input height */
+}
+
+.print-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.print-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Control Panel Tabs */
+.tabs-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    padding: 4px;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #007bff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.action-buttons-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.save-btn,
+.reset-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.save-btn {
+    background-color: #28a745;
+}
+
+.reset-btn {
+    background-color: #dc3545;
+}
+
+.save-btn:hover,
+.reset-btn:hover {
+    opacity: 0.8;
+}
+
+/* Saved Records Table */
+.saved-records {
+    width: 100%;
+    max-width: 930px;
+    margin-top: 3rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.saved-records h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+}
+
+.saved-records table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.saved-records th,
+.saved-records td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.saved-records th {
+    background-color: #f8f9fa;
+    color: #555;
+}
+
+.edit-btn {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background-color: #138496;
+}
+
+.delete-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Cheque Styles (Screen & Print) */
+.cheque-container {
+    width: 8.3in;
+    height: 3.75in;
+    /* Standard Cheque Size roughly */
+    background: white;
+    border: 1px solid #ccc;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    /* For screen preview, we might want a background image if user supplies one, 
+       but for now just white paper */
+}
+
+.cheque-field {
+    position: absolute;
+    font-family: 'Kokila', serif;
+    font-size: 22px;
+    color: #000;
+    user-select: none;
+    padding: 2px;
+    /* Touch target */
+    border: 1px dashed transparent;
+    /* Hidden border by default */
+    transition: border-color 0.2s;
+}
+
+/* When Design Mode is Active */
+body.design-mode .cheque-field {
+    cursor: move;
+    border-color: #ccc;
+    /* Visible dashed border in design mode */
+}
+
+body.design-mode .cheque-field:hover {
+    border-color: #007bff;
+}
+
+body.design-mode .cheque-field.selected {
+    border-color: #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+    z-index: 10;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.toggle-switch .slider {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 20px;
+    position: relative;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.toggle-switch .slider:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    top: 2px;
+    left: 2px;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked+.slider {
+    background-color: #007bff;
+}
+
+.toggle-switch input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.label-text {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Positioning - Approximate defaults, adjustable */
+.date-field {
+    top: 0.5in;
+    right: 0.3in;
+    font-weight: bold;
+    width: 3.5in;
+    text-align: right;
+    white-space: nowrap;
+    overflow: visible;
+    /* letter-spacing handled by JS spans now for precise control */
+}
+
+.payee-field {
+    top: 1.2in;
+    left: 1in;
+    width: 6in;
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.amount-words-field {
+    top: 1.6in;
+    left: 1.2in;
+    width: 5.5in;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.amount-number-field {
+    top: 1.8in;
+    right: 0.3in;
+    padding: 5px 10px;
+    font-weight: bold;
+    width: 2.5in;
+    text-align: right;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.ac-payee-cross {
+    top: 0.5in;
+    left: 0.5in;
+    transform: rotate(-15deg);
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 2px 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.cheque-no-field {
+    bottom: 0.3in;
+    left: 4in;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Print Specific Styles */
+@media print {
+    @page {
+        margin: 0;
+    }
+
+    body,
+    main {
+        margin: 0;
+        padding: 0;
+        background: none;
+        display: block;
+    }
+
+    header,
+    .no-print,
+    .right-tabs-header,
+    .records-header,
+    .action-buttons-row,
+    .control-panel,
+    .preview-hint,
+    .filter-bar,
+    .tabs-header {
+        display: none !important;
+    }
+
+    /* DEFAULT/CHEQUE PRINT MODE */
+    body.print-cheque .saved-records,
+    body.print-cheque #bankWiseSummaryContainer {
+        display: none !important;
+    }
+
+    body.print-cheque .cheque-container {
+        display: block !important;
+        border: none;
+        box-shadow: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    /* FULL REPORT PRINT MODE */
+    body.print-full-report .cheque-container {
+        display: none !important;
+    }
+
+    body.print-full-report .main-right,
+    body.print-full-report #reportTab,
+    body.print-full-report .saved-records {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px !important;
+    }
+
+    body.print-full-report table {
+        width: 100% !important;
+        border: 1px solid #333 !important;
+        font-size: 10pt !important;
+        border-collapse: collapse !important;
+    }
+
+    body.print-full-report th,
+    body.print-full-report td {
+        border: 1px solid #333 !important;
+        padding: 8px !important;
+    }
+
+    body.print-full-report .saved-records td:last-child,
+    body.print-full-report .saved-records th:last-child {
+        display: none !important;
+        /* Hide Actions col */
+    }
+
+    /* SUMMARY ONLY PRINT MODE */
+    body.print-summary-only .cheque-container,
+    body.print-summary-only #recordsTable {
+        display: none !important;
+    }
+
+    body.print-summary-only #bankWiseSummaryContainer {
+        display: block !important;
+        width: 100% !important;
+        padding: 20px !important;
+    }
+
+    body.print-summary-only table {
+        width: 100% !important;
+        border: 1px solid #333 !important;
+    }
+}
